@@ -1,0 +1,10 @@
+stages:
+  - test
+
+components:
+  image: astral/uv:python3.13-trixie
+  stage: test
+  script:
+    - apt update -y && apt install iputils-ping -y
+    - uv sync
+    - uv run -m pytest
